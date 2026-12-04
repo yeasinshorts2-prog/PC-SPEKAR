@@ -63,7 +63,7 @@ class MainActivity : Activity() {
 
         ipInput = EditText(this).apply {
             this.hint = "যেমন 192.168.0.105"
-            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+            inputType = InputType.TYPE_CLASS_TEXT
             setText(prefs.getString("ip", ""))
         }
 
@@ -75,8 +75,9 @@ class MainActivity : Activity() {
                     stopService(Intent(this@MainActivity, AudioService::class.java))
                 } else {
                     val ip = ipInput.text.toString().trim()
-                    if (ip.isEmpty()) {
-                        Toast.makeText(this@MainActivity, "আগে আইপি দিন", Toast.LENGTH_SHORT).show()
+                   if (!Regex("""^\d{1,3}(\.\d{1,3}){3}$""").matches(ip)) {
+    Toast.makeText(this@MainActivity, "আইপি ঠিক নয়, যেমন 192.168.10.225", Toast.LENGTH_LONG).show()
+} else {
                     } else {
                         prefs.edit().putString("ip", ip).apply()
                         val i = Intent(this@MainActivity, AudioService::class.java)
